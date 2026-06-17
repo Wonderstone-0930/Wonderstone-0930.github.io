@@ -132,7 +132,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">2</span>
+          <span class="site-state-item-count">3</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
@@ -154,6 +154,140 @@
     </div>
 
     <div class="main-inner index posts-expand">
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="http://example.com/2026/06/16/%E3%80%90%E8%87%AA%E4%B8%BB%E5%87%BA%E9%A2%98%E3%80%91Mini-Machine-The-Loop/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Wonderstone(Lysine93)">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Me:: Wonderstone">
+      <meta itemprop="description" content="我的博客">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | Me:: Wonderstone">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2026/06/16/%E3%80%90%E8%87%AA%E4%B8%BB%E5%87%BA%E9%A2%98%E3%80%91Mini-Machine-The-Loop/" class="post-title-link" itemprop="url">【自主出题】Mini-Machine & The Loop</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-06-16 21:52:19 / 修改时间：21:57:34" itemprop="dateCreated datePublished" datetime="2026-06-16T21:52:19+08:00">2026-06-16</time>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <h2 id="题目-Mini-Machine-The-Loop"><a href="#题目-Mini-Machine-The-Loop" class="headerlink" title="题目 Mini-Machine &amp; The Loop"></a>题目 Mini-Machine &amp; The Loop</h2><h3 id="题目背景"><a href="#题目背景" class="headerlink" title="题目背景"></a>题目背景</h3><p>1936年，艾伦·图灵提出了<strong>图灵机</strong>的理论模型。一台图灵机由一条无限长的纸带、一个能够读写符号并改变状态的控制器组成。尽管结构如此简单，它却能够执行任何机械可计算的过程，为现代计算机科学奠定了基础。今天的计算机虽然复杂得多，其核心依然遵循着冯·诺依曼体系结构：<strong>存储程序，顺序执行</strong>。</p>
+<h3 id="题目描述"><a href="#题目描述" class="headerlink" title="题目描述"></a>题目描述</h3><p>小明设计了一台迷你虚拟机，该机器包含 4 个 <strong>64 位有符号整数</strong>寄存器，名称分别为 <code>r0</code>, <code>r1</code>, <code>r2</code>, <code>r3</code>。<br>虚拟机能够执行一个由若干指令组成的程序。初始时所有寄存器的值均为 <code>0</code>，程序从第 1 行开始顺序执行，直到遇到 <code>HLT</code> 指令时停机。</p>
+<p>虚拟机支持的指令集如下（每行一条指令，操作数之间用单个空格分隔）：</p>
+<table>
+<thead>
+<tr>
+<th>指令格式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>MOV dst, src</code></td>
+<td>将源操作数 <code>src</code> 的值复制到目标寄存器 <code>dst</code>。<code>dst</code> 必须是寄存器名；<code>src</code> 可以是寄存器名或整数常量（如 <code>123</code>、<code>-5</code>）。</td>
+</tr>
+<tr>
+<td><code>ADD dst, src</code></td>
+<td><code>dst = dst + src</code>。<code>src</code> 可以是寄存器名或整数常量。</td>
+</tr>
+<tr>
+<td><code>SUB dst, src</code></td>
+<td><code>dst = dst - src</code>。<code>src</code> 可以是寄存器名或整数常量。</td>
+</tr>
+<tr>
+<td><code>JMP offset</code></td>
+<td>无条件跳转到“当前行号 + offset”的位置。<code>offset</code> 是一个整数。行号从 1 开始计数。</td>
+</tr>
+<tr>
+<td><code>JNZ reg, offset</code></td>
+<td>若寄存器 <code>reg</code> 的当前值 <strong>不为 0</strong>，则跳转到“当前行号 + offset”；否则顺序执行下一条。</td>
+</tr>
+<tr>
+<td><code>HLT</code></td>
+<td>停机，虚拟机立即退出。</td>
+</tr>
+</tbody></table>
+<p>程序结构<strong>保证</strong>：</p>
+<ul>
+<li>程序有且仅有一条跳转指令，是一条 <code>JNZ</code>，且它的 <code>offset</code> 为负数（即往回跳），从而形成一个<strong>唯一的循环</strong>。</li>
+<li>这个 <code>JNZ</code> 所在的循环体内部<strong>没有任何其它跳转指令</strong>。也就是说，循环体由若干条纯算术指令（<code>MOV</code>、<code>ADD</code>、<code>SUB</code>）组成，最后紧跟着一条 <code>JNZ</code>。</li>
+<li>循环之前可能有一段顺序执行的“前缀”指令（也可以为空）；在 <code>JNZ</code> 之后<strong>只有一条 <code>HLT</code> 指令</strong>，后面没有任何指令。</li>
+<li>程序保证会最终停机（循环一定会终止）。</li>
+<li>所有寄存器值、常数以及中间结果均在 $[-10^{18},10^{18}]$ 范围内，最终答案也保证在此范围内。</li>
+</ul>
+<p>现在，给你一段符合上述约束的程序，请你输出虚拟机停机时 <code>r0</code>, <code>r1</code>, <code>r2</code>, <code>r3</code> 的值。</p>
+<h3 id="输入格式"><a href="#输入格式" class="headerlink" title="输入格式"></a>输入格式</h3><p>第一行一个整数 <code>M</code>，表示指令的总行数。<br>接下来 <code>M</code> 行，每行一条指令，格式如上所述。行首行尾没有多余空格，操作数之间用单个空格隔开。</p>
+<h3 id="输出格式"><a href="#输出格式" class="headerlink" title="输出格式"></a>输出格式</h3><p>一行四个整数，依次为寄存器 <code>r0</code>, <code>r1</code>, <code>r2</code>, <code>r3</code> 的值，之间用空格分隔。</p>
+<h3 id="样例输入-1"><a href="#样例输入-1" class="headerlink" title="样例输入 1"></a>样例输入 1</h3><figure class="highlight txt"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">6</span><br><span class="line">MOV r0, 5</span><br><span class="line">MOV r1, 0</span><br><span class="line">ADD r1, r0</span><br><span class="line">SUB r0, 1</span><br><span class="line">JNZ r0, -2</span><br><span class="line">HLT</span><br></pre></td></tr></table></figure>
+
+<h3 id="样例输出-1"><a href="#样例输出-1" class="headerlink" title="样例输出 1"></a>样例输出 1</h3><figure class="highlight txt"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">0 15 0 0</span><br></pre></td></tr></table></figure>
+
+<p><strong>解释</strong><br>前缀指令将 <code>r0</code> 置为 5，<code>r1</code> 置为 0。<br>循环体为第 3～5 行：  </p>
+<ul>
+<li><code>ADD r1, r0</code> → <code>r1 += r0</code>  </li>
+<li><code>SUB r0, 1</code> → <code>r0 -= 1</code>  </li>
+<li><code>JNZ r0, -2</code> → 若 <code>r0 != 0</code> 则跳回第 3 行</li>
+</ul>
+<p>该循环执行 5 次：<code>r1</code> 依次累加 5, 4, 3, 2, 1，总和为 15；<code>r0</code> 最终变为 0，退出循环，执行 <code>HLT</code>。</p>
+<h3 id="样例输入-2"><a href="#样例输入-2" class="headerlink" title="样例输入 2"></a>样例输入 2</h3><figure class="highlight txt"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">5</span><br><span class="line">MOV r0, 1000000000</span><br><span class="line">MOV r1, 0</span><br><span class="line">ADD r1, 3</span><br><span class="line">SUB r0, 1</span><br><span class="line">JNZ r0, -2</span><br><span class="line">HLT</span><br></pre></td></tr></table></figure>
+
+<h3 id="样例输出-2"><a href="#样例输出-2" class="headerlink" title="样例输出 2"></a>样例输出 2</h3><figure class="highlight txt"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">0 3000000000 0 0</span><br></pre></td></tr></table></figure>
+
+<h3 id="数据范围与提示"><a href="#数据范围与提示" class="headerlink" title="数据范围与提示"></a>数据范围与提示</h3><ul>
+<li>对于 30% 的测试数据，循环实际执行次数 ≤ 1000。</li>
+<li>对于 100% 的测试数据，1 ≤ <code>M</code> ≤ 2000，循环执行次数可能高达 $10^{12}$。所有数值在 64 位有符号整数范围内。</li>
+</ul>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
 
     
 
